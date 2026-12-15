@@ -1,6 +1,6 @@
 package ru.vsu.cs.oop26.g42.kononovich_a_a.my_set_lib;
 
-import java.util.ArrayList;
+import java.util.*;
 
 public class Table {
     private ArrayList<String> columns = new ArrayList<>();
@@ -65,6 +65,24 @@ public class Table {
             }
         }
         return selectRows(toArray(found));
+    }
+
+    public Map<String, Table> groupRowsByColumn(String columnName) {
+        int c = requireColumn(columnName);
+        ArrayList<String> uniqueKeys = new ArrayList<>();
+        for (int r = 0; r < rows.size(); r++) {
+            String key = rows.get(r).get(c);
+            if (!uniqueKeys.contains(key)) {
+                uniqueKeys.add(key);
+            }
+        }
+
+        Map<String, Table> result = new LinkedHashMap<>();
+        for (int i = 0; i < uniqueKeys.size(); i++) {
+            String key = uniqueKeys.get(i);
+            result.put(key, selectRowsWhere(columnName, key));
+        }
+        return result;
     }
 
     public String get(int rowNumber, String columnName) {
