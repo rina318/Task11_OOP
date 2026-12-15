@@ -29,6 +29,10 @@ public class Table {
         return -1;
     }
     public void addRow(String...values) {
+        if (values.length != columns.size()) {
+            throw new IllegalArgumentException(
+                    "В строке должно быть " + columns.size() + " значений, а передано " + values.length);
+        }
         ArrayList<String> row = new ArrayList<>();
         for (int i = 0; i < values.length; i++) {
             row.add(values[i]);
