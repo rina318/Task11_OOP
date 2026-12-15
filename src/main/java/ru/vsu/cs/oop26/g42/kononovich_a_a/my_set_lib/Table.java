@@ -40,6 +40,14 @@ public class Table {
         rows.add(row);
     }
 
+    public Table select(int[] rowNumbers, String[] columnNames) {
+        int[] columnNumbers = new int[columnNames.length];
+        for (int i = 0; i < columnNames.length; i++) {
+            columnNumbers[i] = requireColumn(columnNames[i]);
+        }
+        return selectByIndex(rowNumbers, columnNumbers);
+    }
+
     public String get(int rowNumber, String columnName) {
         int c = requireColumn(columnName);
         checkRow(rowNumber);
@@ -89,6 +97,24 @@ public class Table {
             throw new IllegalArgumentException("Нет столбца с именем: " + columnName);
         }
         return c;
+    }
+
+    private Table selectByIndex(int[] rowNumbers, int[] columnNumbers) {
+        String[] names = new String[columnNumbers.length];
+        for (int i = 0; i < columnNumbers.length; i++) {
+            checkColumn(columnNumbers[i]);
+            names[i] = columns.get(columnNumbers[i]);
+        }
+        Table result = new Table(names);
+        for (int i = 0; i < rowNumbers.length; i++) {
+            checkRow(rowNumbers[i]);
+            ArrayList<String> newRow = new ArrayList<>();
+            for (int j = 0; j < columnNumbers.length; j++) {
+                newRow.add(rows.get(rowNumbers[i]).get(columnNumbers[j]));
+            }
+            result.rows.add(newRow);
+        }
+        return result;
     }
 
     public void print() {
