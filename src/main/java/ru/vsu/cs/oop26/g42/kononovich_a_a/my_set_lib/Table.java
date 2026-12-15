@@ -62,6 +62,15 @@ public class Table {
         return new ArrayList<>(rows.get(rowNumber));
     }
 
+    public ArrayList<String> getColumn(String columnName) {
+        int c = requireColumn(columnName);
+        ArrayList<String> result = new ArrayList<>();
+        for (int r = 0; r < rows.size(); r++) {
+            result.add(rows.get(r).get(c));
+        }
+        return result;
+    }
+
     private void checkRow(int rowNumber) {
         if (rowNumber < 0 || rowNumber >= rows.size()) {
             throw new IndexOutOfBoundsException("Нет строки с номером " + rowNumber);
