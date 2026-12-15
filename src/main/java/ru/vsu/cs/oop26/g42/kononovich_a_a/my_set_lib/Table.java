@@ -46,9 +46,21 @@ public class Table {
         return rows.get(rowNumber).get(c);
     }
 
+    public String get(int rowNumber, int columnNumber) {
+        checkRow(rowNumber);
+        checkColumn(columnNumber);
+        return rows.get(rowNumber).get(columnNumber);
+    }
+
     private void checkRow(int rowNumber) {
         if (rowNumber < 0 || rowNumber >= rows.size()) {
             throw new IndexOutOfBoundsException("Нет строки с номером " + rowNumber);
+        }
+    }
+
+    private void checkColumn(int columnNumber) {
+        if (columnNumber < 0 || columnNumber >= columns.size()) {
+            throw new IndexOutOfBoundsException("Нет столбца с номером " + columnNumber);
         }
     }
 
