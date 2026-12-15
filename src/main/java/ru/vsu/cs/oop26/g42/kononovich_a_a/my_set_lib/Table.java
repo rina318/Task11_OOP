@@ -67,6 +67,17 @@ public class Table {
         return selectRows(toArray(found));
     }
 
+    public Table selectColumnsWhere(int rowNumber, String value) {
+        checkRow(rowNumber);
+        ArrayList<Integer> found = new ArrayList<>();
+        for (int c = 0; c < columns.size(); c++) {
+            if (rows.get(rowNumber).get(c).equals(value)) {
+                found.add(c);
+            }
+        }
+        return selectByIndex(allRowNumbers(), toArray(found));
+    }
+
     public Map<String, Table> groupRowsByColumn(String columnName) {
         int c = requireColumn(columnName);
         ArrayList<String> uniqueKeys = new ArrayList<>();
@@ -81,6 +92,24 @@ public class Table {
         for (int i = 0; i < uniqueKeys.size(); i++) {
             String key = uniqueKeys.get(i);
             result.put(key, selectRowsWhere(columnName, key));
+        }
+        return result;
+    }
+
+    public Map<String, Table> groupColumnsByRow(int rowNumber) {
+        checkRow(rowNumber);
+        ArrayList<String> uniqueKeys = new ArrayList<>();
+        for (int c = 0; c < columns.size(); c++) {
+            String key = rows.get(rowNumber).get(c);
+            if (!uniqueKeys.contains(key)) {
+                uniqueKeys.add(key);
+            }
+        }
+
+        Map<String, Table> result = new LinkedHashMap<>();
+        for (int i = 0; i < uniqueKeys.size(); i++) {
+            String key = uniqueKeys.get(i);
+            result.put(key, selectColumnsWhere(rowNumber, key));
         }
         return result;
     }
