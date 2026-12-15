@@ -52,6 +52,11 @@ public class Table {
         return rows.get(rowNumber).get(columnNumber);
     }
 
+    public String getColumnName(int columnNumber) {
+        checkColumn(columnNumber);
+        return columns.get(columnNumber);
+    }
+
     private void checkRow(int rowNumber) {
         if (rowNumber < 0 || rowNumber >= rows.size()) {
             throw new IndexOutOfBoundsException("Нет строки с номером " + rowNumber);
