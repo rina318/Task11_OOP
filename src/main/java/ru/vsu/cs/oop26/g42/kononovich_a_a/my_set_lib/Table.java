@@ -56,6 +56,17 @@ public class Table {
         return select(allRowNumbers(), columnNames);
     }
 
+    public Table selectRowsWhere(String columnName, String value) {
+        int c = requireColumn(columnName);
+        ArrayList<Integer> found = new ArrayList<>();
+        for (int r = 0; r < rows.size(); r++) {
+            if (rows.get(r).get(c).equals(value)) {
+                found.add(r);
+            }
+        }
+        return selectRows(toArray(found));
+    }
+
     public String get(int rowNumber, String columnName) {
         int c = requireColumn(columnName);
         checkRow(rowNumber);
@@ -137,6 +148,14 @@ public class Table {
         int[] result = new int[rows.size()];
         for (int i = 0; i < result.length; i++) {
             result[i] = i;
+        }
+        return result;
+    }
+
+    private int[] toArray(ArrayList<Integer> list) {
+        int[] result = new int[list.size()];
+        for (int i = 0; i < result.length; i++) {
+            result[i] = list.get(i);
         }
         return result;
     }
