@@ -52,6 +52,10 @@ public class Table {
         return selectByIndex(rowNumbers, allColumnNumbers());
     }
 
+    public Table selectColumns(String... columnNames) {
+        return select(allRowNumbers(), columnNames);
+    }
+
     public String get(int rowNumber, String columnName) {
         int c = requireColumn(columnName);
         checkRow(rowNumber);
@@ -123,6 +127,14 @@ public class Table {
 
     private int[] allColumnNumbers() {
         int[] result = new int[columns.size()];
+        for (int i = 0; i < result.length; i++) {
+            result[i] = i;
+        }
+        return result;
+    }
+
+    private int[] allRowNumbers() {
+        int[] result = new int[rows.size()];
         for (int i = 0; i < result.length; i++) {
             result[i] = i;
         }
