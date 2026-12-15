@@ -1,7 +1,6 @@
-package ru.vsu.cs.oop26.g42.kononovich_a_a.my_set_demo;
+package ru.vsu.cs.oop26.g42.kononovich_a_a.my_set_lib;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class Table {
     private ArrayList<String> columns = new ArrayList<>();
