@@ -41,8 +41,23 @@ public class Table {
     }
 
     public String get(int rowNumber, String columnName) {
-        int c = columnIndex(columnName);
+        int c = requireColumn(columnName);
+        checkRow(rowNumber);
         return rows.get(rowNumber).get(c);
+    }
+
+    private void checkRow(int rowNumber) {
+        if (rowNumber < 0 || rowNumber >= rows.size()) {
+            throw new IndexOutOfBoundsException("Нет строки с номером " + rowNumber);
+        }
+    }
+
+    private int requireColumn(String columnName) {
+        int c = columnIndex(columnName);
+        if (c < 0) {
+            throw new IllegalArgumentException("Нет столбца с именем: " + columnName);
+        }
+        return c;
     }
 
     public void print() {
