@@ -8,6 +8,10 @@ public class Table {
 
     public Table(String... columnNames) {
         for (int i = 0; i < columnNames.length; i++) {
+            if (columns.contains(columnNames[i])) {
+                throw new IllegalArgumentException(
+                        "Столбец с именем " + columnNames[i] + " уже есть");
+            }
             columns.add(columnNames[i]);
         }
     }
