@@ -20,14 +20,6 @@ public class Table {
         return columns.size();
     }
 
-    public int columnIndex(String name) {
-        for (int i = 0; i < columns.size(); i++) {
-            if (columns.get(i).equals(name)) {
-                return i;
-            }
-        }
-        return -1;
-    }
     public void addRow(String...values) {
         if (values.length != columns.size()) {
             throw new IllegalArgumentException(
@@ -158,7 +150,7 @@ public class Table {
     }
 
     private int requireColumn(String columnName) {
-        int c = columnIndex(columnName);
+        int c = columns.indexOf(columnName);
         if (c < 0) {
             throw new IllegalArgumentException("Нет столбца с именем: " + columnName);
         }
