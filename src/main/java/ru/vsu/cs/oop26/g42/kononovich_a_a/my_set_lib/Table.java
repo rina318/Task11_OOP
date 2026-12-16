@@ -20,13 +20,17 @@ public class Table {
         return columns.size();
     }
 
-    public void addRow(String...values) {
+    public void addRow(String... values) {
         if (values.length != columns.size()) {
             throw new IllegalArgumentException(
                     "В строке должно быть " + columns.size() + " значений, а передано " + values.length);
         }
         ArrayList<String> row = new ArrayList<>();
         for (int i = 0; i < values.length; i++) {
+            if (values[i] == null) {
+                throw new IllegalArgumentException(
+                        "Значение в столбце " + columns.get(i) + " не может быть null");
+            }
             row.add(values[i]);
         }
         rows.add(row);
